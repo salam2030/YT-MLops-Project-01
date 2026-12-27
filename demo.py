@@ -24,5 +24,9 @@
 
 from src.pipline.training_pipeline import TrainPipeline
 
-pipline = TrainPipeline()
-pipline.run_pipeline()
+if __name__ == "__main__":
+
+    pipeline = TrainPipeline()
+
+    # Run complete training pipeline
+    pipeline.run_pipeline()
