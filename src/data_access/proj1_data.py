@@ -7,6 +7,7 @@ from src.configuration.mongo_db_connection import MongoDBClient
 from src.constants import DATABASE_NAME
 from src.exception import MyException
 
+
 class Proj1Data:
     """
     A class to export MongoDB records as a pandas DataFrame.
@@ -21,7 +22,9 @@ class Proj1Data:
         except Exception as e:
             raise MyException(e, sys)
 
-    def export_collection_as_dataframe(self, collection_name: str, database_name: Optional[str] = None) -> pd.DataFrame:
+    def export_collection_as_dataframe(
+        self, collection_name: str, database_name: Optional[str] = None
+    ) -> pd.DataFrame:
         """
         Exports an entire MongoDB collection as a pandas DataFrame.
 
@@ -46,11 +49,30 @@ class Proj1Data:
 
             # Convert collection data to DataFrame and preprocess
             print("Fetching data from mongoDB")
-            df = pd.DataFrame(list(collection.find().batch_size(200)))
+
+            # --- FIX: avoid list(cursor) which loads all dicts into memory at once ---
+            batch_size = 2000
+            batch = []
+            frames = []
+            cursor = collection.find()
+            try:
+                for doc in cursor:
+                    batch.append(doc)
+                    if len(batch) >= batch_size:
+                        frames.append(pd.DataFrame(batch))
+                        batch = []
+                if batch:
+                    frames.append(pd.DataFrame(batch))
+            finally:
+                cursor.close()
+
+            df = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+            # -----------------------------------------------------------------------
+
             print(f"Data fecthed with len: {len(df)}")
             if "id" in df.columns.to_list():
                 df = df.drop(columns=["id"], axis=1)
-            df.replace({"na":np.nan},inplace=True)
+            df.replace({"na": np.nan}, inplace=True)
             return df
 
         except Exception as e:
