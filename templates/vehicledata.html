@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vehicle Insurance Prediction</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>Vehicle Insurance Prediction</h1>
+    <form method="post" action="/">
+        <label>Gender: <input type="number" name="Gender" required></label><br>
+        <label>Age: <input type="number" name="Age" required></label><br>
+        <label>Driving License: <input type="number" name="Driving_License" required></label><br>
+        <label>Region Code: <input type="number" step="any" name="Region_Code" required></label><br>
+        <label>Previously Insured: <input type="number" name="Previously_Insured" required></label><br>
+        <label>Annual Premium: <input type="number" step="any" name="Annual_Premium" required></label><br>
+        <label>Policy Sales Channel: <input type="number" step="any" name="Policy_Sales_Channel" required></label><br>
+        <label>Vintage: <input type="number" name="Vintage" required></label><br>
+        <label>Vehicle Age lt 1 Year: <input type="number" name="Vehicle_Age_lt_1_Year" required></label><br>
+        <label>Vehicle Age gt 2 Years: <input type="number" name="Vehicle_Age_gt_2_Years" required></label><br>
+        <label>Vehicle Damage Yes: <input type="number" name="Vehicle_Damage_Yes" required></label><br>
+        <button type="submit">Predict</button>
+    </form>
+    {% if context %}
+        <h2>Result: {{ context }}</h2>
+    {% endif %}
+</body>
+</html>
