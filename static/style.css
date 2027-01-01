@@ -56,3 +56,15 @@ h2 {
     margin-top: 20px;
     color: #27ae60;
 }
+
+a button {
+    background-color: #27ae60;
+}
+
+a button:hover {
+    background-color: #1e8449;
+}
+
+a {
+    text-decoration: none;
+}

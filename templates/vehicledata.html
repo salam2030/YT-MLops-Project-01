@@ -7,6 +7,8 @@
 </head>
 <body>
     <h1>Vehicle Insurance Prediction</h1>
+
+    <!-- Prediction Form -->
     <form method="post" action="/">
         <label>Gender: <input type="number" name="Gender" required></label><br>
         <label>Age: <input type="number" name="Age" required></label><br>
@@ -21,8 +23,27 @@
         <label>Vehicle Damage Yes: <input type="number" name="Vehicle_Damage_Yes" required></label><br>
         <button type="submit">Predict</button>
     </form>
+
     {% if context %}
         <h2>Result: {{ context }}</h2>
     {% endif %}
+
+    <!-- Train Model Button -->
+    <div style="text-align: center; margin-top: 20px;">
+        <a href="/train">
+            <button type="button" style="
+                background-color: #27ae60;
+                color: white;
+                padding: 10px 20px;
+                border: none;
+                border-radius: 4px;
+                font-size: 16px;
+                cursor: pointer;
+                width: 100%;
+            ">
+                Train Model
+            </button>
+        </a>
+    </div>
 </body>
 </html>
